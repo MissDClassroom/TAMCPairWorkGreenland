@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 2: Pair Work - Comparative Media Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: #2c3e50;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 15s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            position: relative;
+            z-index: 1;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            font-weight: 500;
+        }
+        
+        .header .subtitle {
+            font-size: 1em;
+            margin-top: 15px;
+            opacity: 0.85;
+            position: relative;
+            z-index: 1;
+            background: rgba(255,255,255,0.15);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .instruction-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .instruction-box h2 {
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+        
+        .instruction-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .instruction-box li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .instruction-box li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .phase {
+            margin-bottom: 40px;
+        }
+        
+        .phase-title {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 20px 35px;
+            border-radius: 12px;
+            font-size: 1.6em;
+            margin-bottom: 30px;
+            display: inline-block;
+            box-shadow: 0 6px 20px rgba(79, 172, 254, 0.4);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .phase-title::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .phase-title:hover::before {
+            left: 100%;
+        }
+        
+        .article-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .article-card {
+            border: 3px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            background: #f8f9ff;
+        }
+        
+        .article-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .article-card .source {
+            font-weight: bold;
+            color: #764ba2;
+            margin-bottom: 5px;
+        }
+        
+        .article-card .date {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+        
+        .article-card a {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+        
+        .article-card a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .analysis-grid {
+            background: #fff;
+            border: 2px solid #4facfe;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .analysis-grid h3 {
+            color: #4facfe;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #4facfe;
+            padding-bottom: 10px;
+        }
+        
+        .note-section {
+            margin-bottom: 20px;
+        }
+        
+        .note-section h4 {
+            color: #667eea;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .note-area {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            min-height: 80px;
+            border-radius: 5px;
+        }
+        
+        .note-area p {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+        
+        .discussion-box {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        
+        .discussion-box h3 {
+            font-size: 1.6em;
+            margin-bottom: 20px;
+        }
+        
+        .discussion-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .discussion-box li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.1em;
+        }
+        
+        .discussion-box li:before {
+            content: "💬";
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+        }
+        
+        .tips-box {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 30px;
+        }
+        
+        .tips-box h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+        
+        .tips-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .tips-box li {
+            padding: 5px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #1b5e20;
+        }
+        
+        .tips-box li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+        
+        .warning-box h3 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+        
+        .warning-box p {
+            color: #856404;
+            font-weight: 500;
+        }
+        
+        .vocab-button {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px 5px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+            font-weight: bold;
+        }
+        
+        .vocab-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .vocab-popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+            z-index: 1000;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            width: 90%;
+        }
+        
+        .vocab-popup.active {
+            display: block;
+        }
+        
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 999;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2em;
+            cursor: pointer;
+            color: #666;
+            background: none;
+            border: none;
+            transition: color 0.2s;
+        }
+        
+        .close-btn:hover {
+            color: #f5576c;
+        }
+        
+        .vocab-category {
+            margin-bottom: 25px;
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .vocab-category h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .vocab-item {
+            margin-bottom: 12px;
+            padding-left: 20px;
+        }
+        
+        .vocab-item strong {
+            color: #764ba2;
+        }
+        
+        .vocab-item em {
+            color: #666;
+            font-size: 0.95em;
+        }
+        
+        .vocab-buttons-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 30px 0;
+            gap: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .article-box {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🗣️ Session 2: Pair Work</h1>
+            <p>Comparative Media Analysis - Trump & Greenland</p>
+            <p class="subtitle">✨ Applying Critical Reading Methodology ✨</p>
+        </div>
+        
+        <div class="content">
+            <div class="instruction-box">
+                <h2>📋 How This Works</h2>
+                <ul>
+                    <li><strong>📖 You will read ONLY ONE article</strong> (A or B) - I will assign it to you</li>
+                    <li><strong>🔍 Work individually first:</strong> Apply the 5-step methodology from Session 1</li>
+                    <li><strong>✏️ Take MINIMAL notes:</strong> Key quotes + brief analysis only (you need to speak, not read!)</li>
+                    <li><strong>🎲 Random pairing:</strong> I will pair you randomly with someone who read the OTHER article</li>
+                    <li><strong>💬 Fluid discussion:</strong> Compare and contrast naturally - like a real conversation</li>
+                </ul>
+            </div>
+            
+            <div class="warning-box">
+                <h3>⚠️ Remember!</h3>
+                <p><strong>You won't know who your partner is in advance.</strong> Keep notes SHORT and CLEAR so you can discuss spontaneously, quote accurately, and engage authentically. No scripts! 🚫📝</p>
+            </div>
+            
+            <!-- PHASE 1 -->
+            <div class="phase">
+                <div class="phase-title">📖 Phase 1: Individual Analysis (20 minutes)</div>
+                
+                <div class="article-box">
+                    <div class="article-card">
+                        <h3>📰 Article A</h3>
+                        <div class="source">🇺🇸 Newsweek (US)</div>
+                        <div class="date">📅 Published: 23 December 2024</div>
+                        <p><strong>Title:</strong> "Donald Trump Says Buying Greenland is 'Absolute Necessity'"</p>
+                        <p><strong>Author:</strong> Ewan Palmer</p>
+                        <a href="https://www.newsweek.com/donald-trump-says-buying-greenland-absolute-necessity-denmark-ken-howery-2004938" target="_blank">🔗 Read Article A →</a>
+                    </div>
+                    
+                    <div class="article-card">
+                        <h3>📰 Article B</h3>
+                        <div class="source">🌍 Al Jazeera (Qatar)</div>
+                        <div class="date">📅 Published: 8 January 2025</div>
+                        <p><strong>Title:</strong> "'We must stand together': European leaders warn Trump over Greenland threat"</p>
+                        <p><strong>Author:</strong> Al Jazeera staff</p>
+                        <a href="https://www.aljazeera.com/news/2025/1/8/we-must-stand-together-european-leaders-warn-trump-over-greenland-threat" target="_blank">🔗 Read Article B →</a>
+                    </div>
+                </div>
+                
+                <div class="analysis-grid">
+                    <h3>📝 Apply the 5-Step Methodology to YOUR Article</h3>
+                    <p style="color: #666; margin-bottom: 20px; font-size: 1.05em;">Click on each step to see examples and guidance ⬇️</p>
+                    
+                    <div class="note-section">
+                        <h4 style="cursor: pointer; transition: color 0.2s;" onclick="openVocab('step1')">
+                            1️⃣ Source & Context 
+                            <span style="font-size: 0.9em; color: #999;">▶ Click for examples</span>
+                        </h4>
+                    </div>
+                    
+                    <div class="note-section">
+                        <h4 style="cursor: pointer; transition: color 0.2s;" onclick="openVocab('step2')">
+                            2️⃣ Angle & Framing 
+                            <span style="font-size: 0.9em; color: #999;">▶ Click for examples</span>
+                        </h4>
+                    </div>
+                    
+                    <div class="note-section">
+                        <h4 style="cursor: pointer; transition: color 0.2s;" onclick="openVocab('step3')">
+                            3️⃣ Structure & Logic 
+                            <span style="font-size: 0.9em; color: #999;">▶ Click for examples</span>
+                        </h4>
+                    </div>
+                    
+                    <div class="note-section">
+                        <h4 style="cursor: pointer; transition: color 0.2s;" onclick="openVocab('step4')">
+                            4️⃣ Lexical Choices & Tone 
+                            <span style="font-size: 0.9em; color: #999;">▶ Click for examples</span>
+                        </h4>
+                    </div>
+                    
+                    <div class="note-section">
+                        <h4 style="cursor: pointer; transition: color 0.2s;" onclick="openVocab('step5')">
+                            5️⃣ Brief Synthesis 
+                            <span style="font-size: 0.9em; color: #999;">▶ Click for examples</span>
+                        </h4>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- VOCABULARY TOOLS SECTION -->
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 40px; border-radius: 15px; text-align: center; margin-bottom: 40px; box-shadow: 0 8px 25px rgba(0,0,0,0.15);">
+                <h3 style="color: white; margin-bottom: 20px; font-size: 1.8em; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">📚 Analytical Vocabulary Tools (B2/C1)</h3>
+                <p style="color: white; margin-bottom: 30px; font-size: 1.15em; opacity: 0.95;">Click to access precise language for your analysis</p>
+                <div class="vocab-buttons-container">
+                    <button class="vocab-button" onclick="openVocab('framing')">🎯 Framing & Angle</button>
+                    <button class="vocab-button" onclick="openVocab('tone')">🎭 Tone & Register</button>
+                    <button class="vocab-button" onclick="openVocab('comparison')">⚖️ Comparison</button>
+                    <button class="vocab-button" onclick="openVocab('evidence')">📊 Citing Evidence</button>
+                    <button class="vocab-button" onclick="openVocab('structure')">🏗️ Structure</button>
+                </div>
+            </div>
+            
+            <!-- PHASE 2 -->
+            <div class="phase">
+                <div class="phase-title">💬 Phase 2: Pair Discussion (15 minutes)</div>
+                
+                <div class="discussion-box">
+                    <h3>🎯 Discussion Framework</h3>
+                    <p style="margin-bottom: 20px; font-size: 1.1em;">Use these themes to guide your natural conversation. Adapt and develop as you discuss! 🗨️</p>
+                    <ul>
+                        <li><strong>📊 Summaries & Main Angles</strong></li>
+                        <li><strong>🔄 Comparing Perspectives</strong></li>
+                        <li><strong>🎭 Tone Analysis</strong></li>
+                        <li><strong>📖 Vocabulary Examination</strong></li>
+                        <li><strong>🏗️ Structural Priorities</strong></li>
+                        <li><strong>👥 Target Audience</strong></li>
+                        <li><strong>🧩 Media Framing Synthesis</strong></li>
+                    </ul>
+                </div>
+                
+                <div class="tips-box">
+                    <h3>💡 Tips for Effective Discussion</h3>
+                    <ul>
+                        <li><strong>📌 Quote precisely:</strong> Reference specific lines or phrases from your article</li>
+                        <li><strong>🔍 Analyse, don't summarise:</strong> Focus on HOW things are said, not just WHAT is said</li>
+                        <li><strong>🤝 Build on each other:</strong> Respond to your partner's points, make connections</li>
+                        <li><strong>⚖️ Use comparative language:</strong> "While Article A emphasises..., Article B focuses on..."</li>
+                        <li><strong>🎯 Be specific:</strong> "The journalist uses the word 'threat' rather than 'statement' which suggests..."</li>
+                        <li><strong>💭 Consider implications:</strong> "This framing might lead readers to..."</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- ASSESSMENT -->
+            <div class="phase">
+                <div class="phase-title">✅ What I'm Looking For</div>
+                
+                <div style="background: #fff; border: 2px solid #667eea; border-radius: 10px; padding: 25px;">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">🎓 Assessment Criteria:</h3>
+                    <ul style="list-style-type: disc; padding-left: 25px; line-height: 1.8;">
+                        <li><strong>📝 Accurate textual reference:</strong> You cite specific quotes and explain their significance</li>
+                        <li><strong>🧠 Critical analysis:</strong> You go beyond surface-level observation to examine framing techniques</li>
+                        <li><strong>🔄 Comparative thinking:</strong> You identify meaningful similarities and differences between sources</li>
+                        <li><strong>💬 Fluent discussion:</strong> You engage naturally, respond to your partner, build arguments</li>
+                        <li><strong>📐 Methodological application:</strong> You apply the 5-step framework systematically</li>
+                        <li><strong>🗣️ Linguistic accuracy:</strong> You use appropriate analytical vocabulary and express ideas clearly</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="closeAllVocab()"></div>
+    
+    <!-- 5-Step Methodology Popups -->
+    <div class="vocab-popup" id="vocab-step1">
+        <button class="close-btn" onclick="closeAllVocab()">&times;</button>
+        <h2 style="color: #667eea; margin-bottom: 25px; border-bottom: 3px solid #667eea; padding-bottom: 10px;">1️⃣ Source & Context</h2>
+        
+        <div class="vocab-category">
+            <h4>📌 What to Identify</h4>
+            <div class="vocab-item"><strong>Publication:</strong> What media outlet published this? (e.g., Newsweek, Al Jazeera)</div>
+            <div class="vocab-item"><strong>Target audience:</strong> Who is the intended readership? (US mainstream? International? Political leaning?)</div>
+            <div class="vocab-item"><strong>Publication date:</strong> When was it published? What was happening at that time?</div>
+            <div class="vocab-item"><strong>Author:</strong> Who wrote it? Staff journalist? Named author? What's their background?</div>
+            <div class="vocab-item"><strong>Context:</strong> What events led to this article? What's the broader political/social context?</div>
+        </div>
+        
+        <div class="vocab-category">
+            <h4>✍️ Example Notes (Keep it SHORT!)</h4>
+            <div class="vocab-item" style="background: #fff3cd; padding: 10px; border-radius: 5px;">
+                <strong>Article A Example:</strong><br>
+                <em>"Newsweek - US mainstream audience - Dec 23 2024 (before inauguration) - Ewan Palmer - Context: Trump announces ambassador to Denmark + Greenland statement"</em>
+            </div>
+            <div class="vocab-item" style="background: #e3f2fd; padding: 10px; border-radius: 5px; margin-top: 10px;">
+                <strong>Article B Example:</strong><br>
+                <em>"Al Jazeera - international/Middle East perspective - Jan 8 2025 (2 weeks later, after more Trump comments) - Staff piece - Context: European response to Trump's escalated threats"</em>
+            </div>
+        </div>
+        
+        <div class="vocab-category">
+            <h4>🎯 Why This Matters</h4>
+            <div class="vocab-item">Understanding the source helps you recognise potential bias and target audience expectations</div>
+            <div class="vocab-item">Publication timing affects what information was available and what angle was relevant</div>
+            <div class="vocab-item">Context shapes how readers will interpret the article</div>
+        </div>
+    </div>
+    
+    <div class="vocab-popup" id="vocab-step2">
+        <button class="close-btn" onclick="closeAllVocab()">&times;</button>
+        <h2 style="color: #667eea; margin-bottom: 25px; border-bottom: 3px solid #667eea; padding-bottom: 10px;">2️⃣ Angle & Framing</h2>
+        
+        <div class="vocab-category">
+            <h4>🎯 What to Identify</h4>
+            <div class="vocab-item"><strong>Dominant angle:</strong> What's the main perspective or focus of the article?</div>
+            <div class="vocab-item"><strong>Whose voice is centred:</strong> Whose perspective gets the most space? (Trump? European leaders? Experts?)</div>
+            <div class="vocab-item"><strong>What's minimised or absent:</strong> Whose voices are missing or downplayed?</div>
+            <div class="vocab-item"><strong>How the issue is framed:</strong> As a threat? An opportunity? A strategic necessity? A sovereignty violation?</div>
+        </div>
+        
+        <div class="vocab-category">
+            <h4>✍️ Example Notes (Keep it SHORT!)</h4>
+            <div class="vocab-item" style="background: #fff3cd; padding: 10px; border-radius: 5px;">
+                <strong>Article A Example:</strong><br>
+                <em>"Centres Trump's POV - direct quote 'absolute necessity' (Truth Social post) - frames as strategic/security issue - historical precedent (Truman, Eisenhower) - Danish PM reaction brief/end - minimises European concerns"</em>
+            </div>
+            <div class="vocab-item" style="background: #e3f2fd; padding: 10px; border-radius: 5px; margin-top: 10px;">
+                <strong>Article B Example:</strong><br>
+                <em>"Centres European response - Scholz's warning prominent - frames as 'threat' to sovereignty - Trump's voice included but as 'refusing to rule out military force' - emphasises unity ('we must stand together') - Danish/Greenland voices present"</em>
+            </div>
+        </div>
+        
+        <div class="vocab-category">
+            <h4>🎯 Key Questions</h4>
+            <div class="vocab-item">Is Trump presented as making a legitimate claim or an aggressive threat?</div>
+            <div class="vocab-item">Are European concerns taken seriously or dismissed?</div>
+            <div class="vocab-item">How is Greenland's own position represented (or not)?</div>
+        </div>
+    </div>
+    
+    <div class="vocab-popup" id="vocab-step3">
+        <button class="close-btn" onclick="closeAllVocab()">&times;</button>
+        <h2 style="color: #667eea; margin-bottom: 25px; border-bottom: 3px solid #667eea; padding-bottom: 10px;">3️⃣ Structure & Logic</h2>
+        
+        <div class="vocab-category">
+            <h4>🏗️ What to Identify</h4>
+            <div class="vocab-item"><strong>Opening/Lead:</strong> What information comes first? This signals importance</div>
+            <div class="vocab-item"><strong>Information hierarchy:</strong> What gets the most space/detail?</div>
+            <div class="vocab-item"><strong>Organisational pattern:</strong> Chronological? By perspective? By importance?</div>
+            <div class="vocab-item"><strong>Placement of reactions:</strong> Where do opposing views appear? Beginning, middle, or end?</div>
+            <div class="vocab-item"><strong>Conclusion:</strong> How does the article end? What's the final message?</div>
+        </div>
+        
+        <div class="vocab-category">
+            <h4>✍️ Example Notes (Keep it SHORT!)</h4>
+            <div class="vocab-item" style="background: #fff3cd; padding: 10px; border-radius: 5px;">
+                <strong>Article A Example:</strong><br>
+                <em>"Opens: Trump quote + ambassador announcement → 'Why it matters' (strategic value) → Historical precedent (3 paras) → Brief Danish rejection (2019) → Panama Canal comparison (end) - Structure: Trump-centric, historical justification prominent"</em>
+            </div>
+            <div class="vocab-item" style="background: #e3f2fd; padding: 10px; border-radius: 5px; margin-top: 10px;">
+                <strong>Article B Example:</strong><br>
+                <em>"Opens: European warnings (Scholz) → Trump's refusal to rule out force → Multiple EU responses (Germany, France, officials) → Mexico/Canada reactions (end) - Structure: Response-focused, builds coalition picture"</em>
+            </div>
+        </div>
+        
+        <div class="vocab-category">
+            <h4>🎯 Why This Matters</h4>
+            <div class="vocab-item">Lead position = what the editor considers most important</div>
+            <div class="vocab-item">Relegating information to the end = minimising its significance</div>
+            <div class="vocab-item">Structure reveals the narrative arc the journalist wants to create</div>
+        </div>
+    </div>
+    
+    <div class="vocab-popup" id="vocab-step4">
+        <button class="close-btn" onclick="closeAllVocab()">&times;</button>
+        <h2 style="color: #667eea; margin-bottom: 25px; border-bottom: 3px solid #667eea; padding-bottom: 10px;">4️⃣ Lexical Choices & Tone</h2>
+        
+        <div class="vocab-category">
+            <h4>📚 What to Identify</h4>
+            <div class="vocab-item"><strong>Key vocabulary:</strong> What words are used to describe the situation?</div>
+            <div class="vocab-item"><strong>Neutral vs. evaluative:</strong> Factual reporting or loaded language?</div>
+            <div class="vocab-item"><strong>Verbs:</strong> "said" vs. "claimed" vs. "threatened" vs. "warned"</div>
+            <div class="vocab-item"><strong>Adjectives:</strong> "strategic" vs. "aggressive," "necessary" vs. "absurd"</div>
+            <div class="vocab-item"><strong>Overall tone:</strong> Alarmed? Neutral? Supportive? Critical? Matter-of-fact?</div>
+        </div>
+        
+        <div class="vocab-category">
+            <h4>✍️ Example Notes (Keep it SHORT!)</h4>
+            <div class="vocab-item" style="background: #fff3cd; padding: 10px; border-radius: 5px;">
+                <strong>Article A Example:</strong><br>
+                <em>"Key terms: 'absolute necessity' (Trump quote), 'ownership and control', 'National Security' (capitals) - Verbs: mostly neutral 'wrote', 'said' - Tone: factual/reportage style - 'floated the idea' (casual) - Danish response: 'dismissed as absurd' (quoted, not journalist's word)"</em>
+            </div>
+            <div class="vocab-item" style="background: #e3f2fd; padding: 10px; border-radius: 5px; margin-top: 10px;">
+                <strong>Article B Example:</strong><br>
+                <em>"Key terms: 'threat', 'warn', 'seize', 'refused to rule out military force' - Verbs: 'warned', 'rebuked' (evaluative) - 'sovereign borders' (legal/serious) - Tone: concerned/alarmed - 'disquiet', 'uneasiness' - French: 'form of imperialism' (strong)"</em>
+            </div>
+        </div>
+        
+        <div class="vocab-category">
+            <h4>🎯 Compare Neutral vs. Loaded Language</h4>
+            <div class="vocab-item"><strong>Neutral:</strong> statement, proposal, suggestion, said, announced</div>
+            <div class="vocab-item"><strong>Evaluative:</strong> threat, claim, warning, refused, seized, attacked</div>
+            <div class="vocab-item">Notice how word choice shapes perception even when describing the same event!</div>
+        </div>
+    </div>
+    
+    <div class="vocab-popup" id="vocab-step5">
+        <button class="close-btn" onclick="closeAllVocab()">&times;</button>
+        <h2 style="color: #667eea; margin-bottom: 25px; border-bottom: 3px solid #667eea; padding-bottom: 10px;">5️⃣ Brief Synthesis</h2>
+        
+        <div class="vocab-category">
+            <h4>✍️ What to Write</h4>
+            <div class="vocab-item"><strong>2-3 sentences maximum</strong></div>
+            <div class="vocab-item"><strong>Summarise the narrative:</strong> What overall story does this article tell?</div>
+            <div class="vocab-item"><strong>Identify the main message:</strong> What should readers take away?</div>
+            <div class="vocab-item"><strong>Connect to framing:</strong> How do all the elements work together?</div>
+        </div>
+        
+        <div class="vocab-category">
+            <h4>✍️ Example Synthesis Statements</h4>
+            <div class="vocab-item" style="background: #fff3cd; padding: 10px; border-radius: 5px;">
+                <strong>Article A Example:</strong><br>
+                <em>"Article A presents Trump's Greenland interest as a strategic security proposal with historical precedent, centring his perspective and framing it as potentially legitimate. By emphasising past US attempts to acquire Greenland and using neutral reporting language, the article normalises the idea while minimising critical European responses. The narrative constructed is: 'Trump makes bold but historically-rooted strategic move.'"</em>
+            </div>
+            <div class="vocab-item" style="background: #e3f2fd; padding: 10px; border-radius: 5px; margin-top: 10px;">
+                <strong>Article B Example:</strong><br>
+                <em>"Article B frames Trump's statements as an alarming threat to European sovereignty, centring European leaders' unified opposition. Through loaded vocabulary ('threat', 'seize', 'imperialism') and prominent placement of warnings about border inviolability, it constructs a narrative of Europe defending democratic principles against US aggression. The message: 'Trump's expansionism endangers international norms.'"</em>
+            </div>
+        </div>
+        
+        <div class="vocab-category">
+            <h4>🎯 Synthesis Checklist</h4>
+            <div class="vocab-item">✅ Did I identify the dominant narrative?</div>
+            <div class="vocab-item">✅ Did I explain HOW the framing creates this narrative?</div>
+            <div class="vocab-item">✅ Is my synthesis brief but complete?</div>
+            <div class="vocab-item">✅ Can I support this with specific evidence from steps 1-4?</div>
+        </div>
+    </div>
+    
+    <!-- Vocabulary Popups -->
+    <div class="vocab-popup" id="vocab-framing">
+        <button class="close-btn" onclick="closeAllVocab()">&times;</button>
+        <h2 style="color: #667eea; margin-bottom: 25px; border-bottom: 3px solid #667eea; padding-bottom: 10px;">🎯 Framing & Angle Vocabulary</h2>
+        
+        <div class="vocab-category">
+            <h4>Describing the Article's Perspective</h4>
+            <div class="vocab-item"><strong>The article frames [issue] as...</strong> <em>- a strategic necessity / a threat / an opportunity</em></div>
+            <div class="vocab-item"><strong>The journalist adopts a [adjective] stance towards...</strong> <em>- critical / sympathetic / neutral</em></div>
+            <div class="vocab-item"><strong>The piece centres on [whose perspective]</strong> <em>- Trump's viewpoint / European concerns</em></div>
+            <div class="vocab-item"><strong>The narrative constructed here emphasises...</strong> <em>- national security / sovereignty violations</em></div>
+            <div class="vocab-item"><strong>This framing privileges / marginalises...</strong> <em>- certain voices over others</em></div>
+        </div>
+        
+        <div class="vocab-category">
+            <h4>Analysing Bias & Angle</h4>
+            <div class="vocab-item"><strong>The article exhibits [type] bias by...</strong> <em>- selection bias / confirmation bias</em></div>
+            <div class="vocab-item"><strong>There's an implicit/explicit assumption that...</strong></div>
+            <div class="vocab-item"><strong>The journalist's angle suggests...</strong></div>
+            <div class="vocab-item"><strong>By foregrounding X while backgrounding Y...</strong></div>
+            <div class="vocab-item"><strong>The piece tacitly endorses/challenges the notion that...</strong></div>
+        </div>
+    </div>
+    
+    <div class="vocab-popup" id="vocab-tone">
+        <button class="close-btn" onclick="closeAllVocab()">&times;</button>
+        <h2 style="color: #667eea; margin-bottom: 25px; border-bottom: 3px solid #667eea; padding-bottom: 10px;">🎭 Tone & Register Vocabulary</h2>
+        
+        <div class="vocab-category">
+            <h4>Describing Tone</h4>
+            <div class="vocab-item"><strong>The overall tone is...</strong> <em>- alarmist / measured / sensationalist / matter-of-fact / critical / diplomatic</em></div>
+            <div class="vocab-item"><strong>The language conveys a sense of...</strong> <em>- urgency / concern / neutrality / approval</em></div>
+            <div class="vocab-item"><strong>The register is predominantly...</strong> <em>- formal / informal / technical / accessible</em></div>
+            <div class="vocab-item"><strong>The journalist employs [adjective] rhetoric</strong> <em>- inflammatory / cautious / provocative</em></div>
+        </div>
+        
+        <div class="vocab-category">
+            <h4>Analysing Language Choices</h4>
+            <div class="vocab-item"><strong>The use of [word/phrase] carries connotations of...</strong></div>
+            <div class="vocab-item"><strong>The journalist's lexical choices reveal...</strong></div>
+            <div class="vocab-item"><strong>The loaded term "[X]" implies...</strong></div>
+            <div class="vocab-item"><strong>In contrast to neutral language, the article uses...</strong> <em>- emotionally charged / evaluative vocabulary</em></div>
+            <div class="vocab-item"><strong>The shift from [X] to [Y] signals...</strong></div>
+        </div>
+        
+        <div class="vocab-category">
+            <h4>Evaluative Language</h4>
+            <div class="vocab-item"><strong>Factual/descriptive:</strong> <em>stated, announced, said, according to</em></div>
+            <div class="vocab-item"><strong>Slightly evaluative:</strong> <em>claimed, suggested, insisted, declared</em></div>
+            <div class="vocab-item"><strong>Strongly evaluative:</strong> <em>threatened, warned, dismissed, attacked</em></div>
+        </div>
+    </div>
+    
+    <div class="vocab-popup" id="vocab-comparison">
+        <button class="close-btn" onclick="closeAllVocab()">&times;</button>
+        <h2 style="color: #667eea; margin-bottom: 25px; border-bottom: 3px solid #667eea; padding-bottom: 10px;">⚖️ Comparison Vocabulary</h2>
+        
+        <div class="vocab-category">
+            <h4>Contrasting the Articles</h4>
+            <div class="vocab-item"><strong>While Article A emphasises..., Article B focuses on...</strong></div>
+            <div class="vocab-item"><strong>In contrast to / Unlike the Newsweek piece...</strong></div>
+            <div class="vocab-item"><strong>Article A adopts a [adjective] perspective, whereas Article B...</strong></div>
+            <div class="vocab-item"><strong>The two articles diverge significantly in their treatment of...</strong></div>
+            <div class="vocab-item"><strong>A striking difference lies in...</strong></div>
+        </div>
+        
+        <div class="vocab-category">
+            <h4>Identifying Similarities</h4>
+            <div class="vocab-item"><strong>Both articles acknowledge/recognise that...</strong></div>
+            <div class="vocab-item"><strong>Similarly, / Likewise, both pieces...</strong></div>
+            <div class="vocab-item"><strong>There's a shared emphasis on...</strong></div>
+            <div class="vocab-item"><strong>Despite their different angles, both articles...</strong></div>
+        </div>
+        
+        <div class="vocab-category">
+            <h4>Analysing Differences</h4>
+            <div class="vocab-item"><strong>The juxtaposition of these articles reveals...</strong></div>
+            <div class="vocab-item"><strong>What's particularly noteworthy is how Article A [does X] while Article B [does Y]</strong></div>
+            <div class="vocab-item"><strong>This divergence reflects...</strong> <em>- different editorial stances / target audiences</em></div>
+            <div class="vocab-item"><strong>The shift in perspective from [A] to [B] highlights...</strong></div>
+        </div>
+    </div>
+    
+    <div class="vocab-popup" id="vocab-evidence">
+        <button class="close-btn" onclick="closeAllVocab()">&times;</button>
+        <h2 style="color: #667eea; margin-bottom: 25px; border-bottom: 3px solid #667eea; padding-bottom: 10px;">📊 Citing Evidence Vocabulary</h2>
+        
+        <div class="vocab-category">
+            <h4>Introducing Quotes</h4>
+            <div class="vocab-item"><strong>As stated in the article, "..."</strong></div>
+            <div class="vocab-item"><strong>The journalist writes that "..."</strong></div>
+            <div class="vocab-item"><strong>According to the piece, "..."</strong></div>
+            <div class="vocab-item"><strong>To quote directly, "..."</strong></div>
+            <div class="vocab-item"><strong>The article explicitly states / claims / suggests that "..."</strong></div>
+        </div>
+        
+        <div class="vocab-category">
+            <h4>Analysing the Evidence</h4>
+            <div class="vocab-item"><strong>This quote demonstrates / illustrates / exemplifies...</strong></div>
+            <div class="vocab-item"><strong>The significance of this passage lies in...</strong></div>
+            <div class="vocab-item"><strong>What's revealing about this statement is...</strong></div>
+            <div class="vocab-item"><strong>This linguistic choice is significant because...</strong></div>
+            <div class="vocab-item"><strong>By using "[specific word/phrase]", the article implies...</strong></div>
+        </div>
+        
+        <div class="vocab-category">
+            <h4>Discussing What's Missing</h4>
+            <div class="vocab-item"><strong>Notably absent from the article is...</strong></div>
+            <div class="vocab-item"><strong>The piece fails to address / acknowledge...</strong></div>
+            <div class="vocab-item"><strong>There's a conspicuous absence of...</strong></div>
+            <div class="vocab-item"><strong>What remains unexplored is...</strong></div>
+        </div>
+    </div>
+    
+    <div class="vocab-popup" id="vocab-structure">
+        <button class="close-btn" onclick="closeAllVocab()">&times;</button>
+        <h2 style="color: #667eea; margin-bottom: 25px; border-bottom: 3px solid #667eea; padding-bottom: 10px;">🏗️ Structure Vocabulary</h2>
+        
+        <div class="vocab-category">
+            <h4>Describing Organisation</h4>
+            <div class="vocab-item"><strong>The article opens with / leads with...</strong></div>
+            <div class="vocab-item"><strong>The piece is structured around...</strong></div>
+            <div class="vocab-item"><strong>Information is presented in a [adjective] manner</strong> <em>- chronological / hierarchical / fragmented</em></div>
+            <div class="vocab-item"><strong>The journalist prioritises... over...</strong></div>
+            <div class="vocab-item"><strong>The article culminates in / concludes by...</strong></div>
+        </div>
+        
+        <div class="vocab-category">
+            <h4>Analysing Information Hierarchy</h4>
+            <div class="vocab-item"><strong>Prominent placement is given to...</strong></div>
+            <div class="vocab-item"><strong>The article foregrounds... while relegating... to the end</strong></div>
+            <div class="vocab-item"><strong>Considerable space/attention is devoted to...</strong></div>
+            <div class="vocab-item"><strong>The piece progressively builds towards...</strong></div>
+            <div class="vocab-item"><strong>By positioning [X] before [Y], the article suggests...</strong></div>
+        </div>
+        
+        <div class="vocab-category">
+            <h4>Discussing Flow & Logic</h4>
+            <div class="vocab-item"><strong>The logical progression moves from... to...</strong></div>
+            <div class="vocab-item"><strong>The article establishes... before introducing...</strong></div>
+            <div class="vocab-item"><strong>This structural choice serves to...</strong></div>
+            <div class="vocab-item"><strong>The narrative arc follows a pattern of...</strong></div>
+        </div>
+    </div>
+    
+    <script>
+        function openVocab(category) {
+            closeAllVocab();
+            document.getElementById('vocab-' + category).classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeAllVocab() {
+            document.querySelectorAll('.vocab-popup').forEach(popup => {
+                popup.classList.remove('active');
+            });
+            document.getElementById('overlay').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close popup with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeAllVocab();
+            }
+        });
+    </script>
+</body>
+</html>
